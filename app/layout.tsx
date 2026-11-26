@@ -3,9 +3,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Manual de Sobrevivência do Estudante - Universidade CEUMA",
+  title: "BoraAli • Universidade CEUMA — Campus Renascença",
   description:
-    "Guia interativo do campus CEUMA para calouros: localize setores, horários de atendimento, eventos e rotas em tempo real.",
+    "BoraAli: seu guia mobile-first na Universidade CEUMA (Campus Renascença). Localize setores, salas, horários e rotas em tempo real.",
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className="h-full antialiased" suppressHydrationWarning>
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#090E1A] text-[#0F2C59] dark:text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#070D19] text-[#0A2463] dark:text-slate-100">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

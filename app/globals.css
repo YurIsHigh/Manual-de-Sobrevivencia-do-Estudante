@@ -4,14 +4,14 @@
 
 :root {
   --background: #f8fafc;
-  --foreground: #0f2c59;
+  --foreground: #0a2463;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .dark {
-  --background: #090e1a;
+  --background: #070d19;
   --foreground: #f1f5f9;
 }
 
@@ -19,7 +19,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  transition: background-color 200ms ease, color 200ms ease;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 @keyframes routeDash {
@@ -35,7 +35,7 @@ body {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -44,5 +44,5 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.25s ease-out;
+  animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }

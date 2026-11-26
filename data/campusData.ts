@@ -44,6 +44,7 @@ export interface Sector {
   isUrgent?: boolean;
   hasEventsSection?: boolean;
   studyRoomInfo?: StudyRoomInfo;
+  imageUrl?: string;
   quickTip: string;
 }
 
@@ -158,6 +159,7 @@ export const SECTORS: Sector[] = [
     iconName: "Headset",
     locationRef: "Térreo da Central de Atendimento, ala oeste da Praça da Gratidão",
     mapNodeId: "sector-cae",
+    imageUrl: "/images/central-atendimento.jpeg",
     schedule: {
       summary:
         "Segunda a Sexta-feira, das 08h às 17h | Sábados específicos (Campus Renascença), das 08h às 13h",
@@ -236,6 +238,7 @@ export const SECTORS: Sector[] = [
     iconName: "BookOpenCheck",
     locationRef: "Pavilhão de Coordenações — entre Bloco B e Praça do Pensador",
     mapNodeId: "sector-coordenacao",
+    imageUrl: "/images/coordenacao-curso.jpeg",
     schedule: {
       summary: "Segunda a Sexta-feira, das 08h às 20h",
       weekdays: { open: 8, close: 20 },
@@ -273,6 +276,7 @@ export const SECTORS: Sector[] = [
     iconName: "HeartHandshake",
     locationRef: "Bloco B - Térreo, corredor próximo à Praça do Pensador",
     mapNodeId: "sector-nadd",
+    imageUrl: "/images/nadd.jpeg",
     schedule: {
       summary: "Segunda a Sexta-feira, das 08h às 18h",
       weekdays: { open: 8, close: 18 },
@@ -350,6 +354,7 @@ export const SECTORS: Sector[] = [
     iconName: "PackageSearch",
     locationRef: "Guarita de Apoio / Bloco A - Térreo",
     mapNodeId: "sector-achados",
+    imageUrl: "/images/achados-e-perdidos.jpeg",
     schedule: {
       summary: "Segunda a Sexta-feira, das 08h às 20h",
       weekdays: { open: 8, close: 20 },
