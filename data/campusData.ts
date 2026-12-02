@@ -21,6 +21,12 @@ export interface StudyRoomInfo {
   bookingRule: string;
 }
 
+export interface RemoteChannel {
+  label: string;
+  value: string;
+  type: "phone" | "whatsapp" | "email";
+}
+
 export interface Sector {
   id: string;
   name: string;
@@ -44,6 +50,7 @@ export interface Sector {
   isUrgent?: boolean;
   hasEventsSection?: boolean;
   studyRoomInfo?: StudyRoomInfo;
+  remoteChannels?: RemoteChannel[];
   imageUrl?: string;
   quickTip: string;
 }
@@ -121,6 +128,19 @@ export const SECTORS: Sector[] = [
     iconName: "FileCheck2",
     locationRef: "Próximo à Praça da Gratidão / Central de Atendimento",
     mapNodeId: "sector-matricula",
+    imageUrl: "/images/central-matricula.jpg",
+    remoteChannels: [
+      {
+        label: "E-mail institucional",
+        value: "matricula.vestibular@ceuma.br",
+        type: "email",
+      },
+      {
+        label: "WhatsApp Oficial",
+        value: "(98) 99178-1978",
+        type: "whatsapp",
+      },
+    ],
     schedule: {
       summary: "Segunda a Sexta-feira, das 08h às 20h",
       weekdays: { open: 8, close: 20 },
@@ -160,6 +180,18 @@ export const SECTORS: Sector[] = [
     locationRef: "Térreo da Central de Atendimento, ala oeste da Praça da Gratidão",
     mapNodeId: "sector-cae",
     imageUrl: "/images/central-atendimento.jpeg",
+    remoteChannels: [
+      {
+        label: "Telefone",
+        value: "4020-7525",
+        type: "phone",
+      },
+      {
+        label: "WhatsApp",
+        value: "(61) 4042-5125",
+        type: "whatsapp",
+      },
+    ],
     schedule: {
       summary:
         "Segunda a Sexta-feira, das 08h às 17h | Sábados específicos (Campus Renascença), das 08h às 13h",
@@ -200,6 +232,7 @@ export const SECTORS: Sector[] = [
     iconName: "Wallet",
     locationRef: "Central de Atendimento, ala leste próxima à Praça da Gratidão",
     mapNodeId: "sector-financeiro",
+    imageUrl: "/images/financeiro.jpg",
     schedule: {
       summary: "Segunda a Sexta-feira, das 08h às 18h",
       weekdays: { open: 8, close: 18 },
@@ -314,6 +347,7 @@ export const SECTORS: Sector[] = [
     iconName: "Compass",
     locationRef: "Quiosque Central na Praça da Gratidão (acesso principal)",
     mapNodeId: "sector-posso-ajudar",
+    imageUrl: "/images/apoio-aluno.jpg",
     schedule: {
       summary: "Segunda a Sexta-feira, das 08h às 19h",
       weekdays: { open: 8, close: 19 },
@@ -389,6 +423,7 @@ export const SECTORS: Sector[] = [
     iconName: "Cross",
     locationRef: "Ala de Saúde - Próximo à Entrada Principal e Bloco D",
     mapNodeId: "sector-pronto",
+    imageUrl: "/images/pronto-atendimento.jpg",
     schedule: {
       summary: "Segunda a Sexta-feira, das 07h às 22h | Sábado, das 08h às 13h",
       weekdays: { open: 7, close: 22 },
@@ -426,11 +461,12 @@ export const SECTORS: Sector[] = [
   },
   {
     id: "biblioteca",
-    name: "Biblioteca",
+    name: "Biblioteca Presidente José Sarney",
     shortName: "Biblioteca",
     iconName: "BookOpen",
     locationRef: "Edifício Central da Biblioteca - Ao lado da Praça do Pensador",
     mapNodeId: "sector-biblioteca",
+    imageUrl: "/images/biblioteca.jpg",
     schedule: {
       summary: "Segunda a Sexta-feira, das 08h às 21h30 | Sábados, das 08h às 12h30",
       weekdays: { open: 8, close: 21.5 },
@@ -461,6 +497,9 @@ export const SECTORS: Sector[] = [
     },
     keywords: [
       "biblioteca",
+      "presidente",
+      "jose sarney",
+      "josé sarney",
       "livro",
       "livros",
       "estudo",
@@ -520,84 +559,50 @@ export const CAMPUS_EVENTS: CampusEvent[] = [
 ];
 
 export const MAP_NODES: MapNode[] = [
+  // Entorno Frontal & Pórtico
   {
     id: "entrada-principal",
-    label: "Entrada Principal",
-    shortLabel: "Entrada",
-    x: 80,
-    y: 350,
+    label: "Entrada Principal (Pórtico)",
+    shortLabel: "Pórtico Entrada",
+    x: 145,
+    y: 405,
     type: "entrance",
     isOriginOption: true,
   },
   {
-    id: "praca-gratidao",
-    label: "Praça da Gratidão",
-    shortLabel: "Pç. Gratidão",
-    x: 310,
-    y: 250,
-    type: "plaza",
-    isOriginOption: true,
+    id: "hall-entrada",
+    label: "Hall das Catracas",
+    shortLabel: "Hall Principal",
+    x: 185,
+    y: 350,
+    type: "waypoint",
   },
+
+  // Edifício Frontal / Administrativo (Ala Térrea)
   {
-    id: "praca-pensador",
-    label: "Praça do Pensador",
-    shortLabel: "Pç. Pensador",
-    x: 560,
-    y: 250,
-    type: "plaza",
-    isOriginOption: true,
-  },
-  {
-    id: "bloco-a",
-    label: "Bloco A (Direito & Humanas)",
-    shortLabel: "Bloco A",
-    x: 200,
-    y: 110,
-    type: "block",
-    isOriginOption: true,
-  },
-  {
-    id: "bloco-b",
-    label: "Bloco B (Saúde & Apoio)",
-    shortLabel: "Bloco B",
-    x: 430,
-    y: 110,
-    type: "block",
-    isOriginOption: true,
-  },
-  {
-    id: "bloco-c",
-    label: "Bloco C (Engenharias & Tech)",
-    shortLabel: "Bloco C",
-    x: 680,
-    y: 110,
-    type: "block",
-    isOriginOption: true,
-  },
-  {
-    id: "bloco-d",
-    label: "Bloco D (Laboratórios)",
-    shortLabel: "Bloco D",
-    x: 680,
-    y: 370,
-    type: "block",
-    isOriginOption: true,
+    id: "sector-posso-ajudar",
+    label: 'Apoio ao Aluno ("Posso Ajudar?")',
+    shortLabel: "Posso Ajudar?",
+    x: 235,
+    y: 340,
+    type: "sector",
+    sectorId: "posso-ajudar",
   },
   {
     id: "sector-matricula",
     label: "Central de Matrícula",
     shortLabel: "Matrícula",
-    x: 235,
-    y: 355,
+    x: 320,
+    y: 335,
     type: "sector",
     sectorId: "central-matricula",
   },
   {
     id: "sector-cae",
-    label: "CAE - Atendimento",
+    label: "Central de Atendimento (CAE)",
     shortLabel: "CAE",
-    x: 350,
-    y: 355,
+    x: 405,
+    y: 335,
     type: "sector",
     sectorId: "cae",
   },
@@ -605,37 +610,38 @@ export const MAP_NODES: MapNode[] = [
     id: "sector-financeiro",
     label: "Financeiro",
     shortLabel: "Financeiro",
-    x: 460,
-    y: 355,
+    x: 485,
+    y: 335,
     type: "sector",
     sectorId: "financeiro",
   },
+
+  // Praça da Gratidão & Galerias Térreas
   {
-    id: "sector-coordenacao",
-    label: "Coordenação de Curso",
-    shortLabel: "Coordenação",
-    x: 560,
-    y: 155,
-    type: "sector",
-    sectorId: "coordenacao-curso",
+    id: "praca-gratidao",
+    label: "Praça da Gratidão",
+    shortLabel: "Pç. Gratidão",
+    x: 350,
+    y: 250,
+    type: "plaza",
+    isOriginOption: true,
   },
   {
-    id: "sector-nadd",
-    label: "NADD",
-    shortLabel: "NADD",
-    x: 430,
-    y: 185,
-    type: "sector",
-    sectorId: "nadd",
+    id: "galeria-oeste",
+    label: "Galeria Oeste",
+    shortLabel: "Galeria Oeste",
+    x: 205,
+    y: 255,
+    type: "waypoint",
   },
   {
-    id: "sector-posso-ajudar",
-    label: 'Quiosque "Posso Ajudar?"',
-    shortLabel: "Posso Ajudar?",
-    x: 310,
-    y: 195,
+    id: "sector-pronto",
+    label: "Pronto Atendimento",
+    shortLabel: "Pronto Atend.",
+    x: 195,
+    y: 292,
     type: "sector",
-    sectorId: "posso-ajudar",
+    sectorId: "pronto-atendimento",
   },
   {
     id: "sector-achados",
@@ -647,63 +653,129 @@ export const MAP_NODES: MapNode[] = [
     sectorId: "achados-perdidos",
   },
   {
-    id: "sector-pronto",
-    label: "Pronto Atendimento",
-    shortLabel: "Pronto Atend.",
-    x: 130,
-    y: 410,
+    id: "sector-nadd",
+    label: "NADD",
+    shortLabel: "NADD",
+    x: 345,
+    y: 185,
     type: "sector",
-    sectorId: "pronto-atendimento",
+    sectorId: "nadd",
+  },
+
+  // Praça do Pensador & Biblioteca
+  {
+    id: "praca-pensador",
+    label: "Praça do Pensador",
+    shortLabel: "Pç. Pensador",
+    x: 565,
+    y: 245,
+    type: "plaza",
+    isOriginOption: true,
   },
   {
     id: "sector-biblioteca",
     label: "Biblioteca Central",
     shortLabel: "Biblioteca",
-    x: 565,
-    y: 355,
+    x: 635,
+    y: 315,
     type: "sector",
     sectorId: "biblioteca",
+  },
+
+  // Complexo de Blocos Acadêmicos (Formato em "U")
+  {
+    id: "bloco-a",
+    label: "Bloco A (Direito & Humanas)",
+    shortLabel: "Bloco A",
+    x: 175,
+    y: 125,
+    type: "block",
+    isOriginOption: true,
+  },
+  {
+    id: "corredor-ab",
+    label: "Passarela A-B",
+    shortLabel: "Passarela A-B",
+    x: 280,
+    y: 118,
+    type: "waypoint",
+  },
+  {
+    id: "bloco-b",
+    label: "Bloco B (Saúde & Apoio)",
+    shortLabel: "Bloco B",
+    x: 385,
+    y: 118,
+    type: "block",
+    isOriginOption: true,
+  },
+  {
+    id: "sector-coordenacao",
+    label: "Coordenação de Curso",
+    shortLabel: "Coordenação",
+    x: 495,
+    y: 132,
+    type: "sector",
+    sectorId: "coordenacao-curso",
+  },
+  {
+    id: "bloco-c",
+    label: "Bloco C (Engenharias & Tech)",
+    shortLabel: "Bloco C",
+    x: 610,
+    y: 120,
+    type: "block",
+    isOriginOption: true,
+  },
+  {
+    id: "bloco-d",
+    label: "Bloco D (Laboratórios)",
+    shortLabel: "Bloco D",
+    x: 675,
+    y: 215,
+    type: "block",
+    isOriginOption: true,
   },
 ];
 
 export const MAP_EDGES: MapEdge[] = [
-  { from: "entrada-principal", to: "sector-pronto", distanceMeters: 45 },
-  { from: "entrada-principal", to: "sector-achados", distanceMeters: 75 },
-  { from: "entrada-principal", to: "sector-matricula", distanceMeters: 95 },
-  { from: "entrada-principal", to: "praca-gratidao", distanceMeters: 130 },
+  // Pórtico -> Hall -> Ala Frontal Administrativa
+  { from: "entrada-principal", to: "hall-entrada", distanceMeters: 25 },
+  { from: "hall-entrada", to: "sector-posso-ajudar", distanceMeters: 20 },
+  { from: "sector-posso-ajudar", to: "sector-matricula", distanceMeters: 35 },
+  { from: "sector-matricula", to: "sector-cae", distanceMeters: 35 },
+  { from: "sector-cae", to: "sector-financeiro", distanceMeters: 35 },
 
-  { from: "sector-achados", to: "bloco-a", distanceMeters: 70 },
-  { from: "sector-achados", to: "praca-gratidao", distanceMeters: 80 },
+  // Circulação Hall / Ala Frontal -> Galeria Oeste & Praça da Gratidão
+  { from: "hall-entrada", to: "sector-pronto", distanceMeters: 35 },
+  { from: "sector-pronto", to: "galeria-oeste", distanceMeters: 25 },
+  { from: "galeria-oeste", to: "sector-achados", distanceMeters: 25 },
+  { from: "galeria-oeste", to: "praca-gratidao", distanceMeters: 55 },
+  { from: "sector-posso-ajudar", to: "praca-gratidao", distanceMeters: 55 },
+  { from: "sector-matricula", to: "praca-gratidao", distanceMeters: 45 },
+  { from: "sector-cae", to: "praca-gratidao", distanceMeters: 45 },
 
-  { from: "bloco-a", to: "sector-posso-ajudar", distanceMeters: 75 },
-  { from: "bloco-a", to: "bloco-b", distanceMeters: 115 },
+  // Ala Financeiro -> Praça do Pensador & Biblioteca
+  { from: "sector-financeiro", to: "praca-pensador", distanceMeters: 55 },
+  { from: "sector-financeiro", to: "sector-biblioteca", distanceMeters: 65 },
+  { from: "praca-gratidao", to: "praca-pensador", distanceMeters: 85 },
+  { from: "praca-pensador", to: "sector-biblioteca", distanceMeters: 45 },
 
-  { from: "praca-gratidao", to: "sector-posso-ajudar", distanceMeters: 35 },
-  { from: "praca-gratidao", to: "sector-matricula", distanceMeters: 65 },
-  { from: "praca-gratidao", to: "sector-cae", distanceMeters: 60 },
-  { from: "praca-gratidao", to: "praca-pensador", distanceMeters: 120 },
+  // Praça da Gratidão -> NADD -> Blocos Acadêmicos (Formato em "U")
+  { from: "praca-gratidao", to: "sector-nadd", distanceMeters: 40 },
+  { from: "sector-nadd", to: "bloco-b", distanceMeters: 40 },
+  { from: "galeria-oeste", to: "bloco-a", distanceMeters: 65 },
+  { from: "sector-achados", to: "bloco-a", distanceMeters: 55 },
 
-  { from: "sector-matricula", to: "sector-cae", distanceMeters: 55 },
-  { from: "sector-matricula", to: "sector-pronto", distanceMeters: 70 },
-  { from: "sector-cae", to: "sector-financeiro", distanceMeters: 50 },
-  { from: "sector-financeiro", to: "sector-biblioteca", distanceMeters: 55 },
-  { from: "sector-financeiro", to: "praca-pensador", distanceMeters: 75 },
-
-  { from: "sector-posso-ajudar", to: "sector-nadd", distanceMeters: 65 },
-  { from: "sector-nadd", to: "bloco-b", distanceMeters: 45 },
-  { from: "sector-nadd", to: "praca-pensador", distanceMeters: 75 },
-
-  { from: "bloco-b", to: "sector-coordenacao", distanceMeters: 70 },
-  { from: "bloco-b", to: "bloco-c", distanceMeters: 125 },
-  { from: "sector-coordenacao", to: "bloco-c", distanceMeters: 65 },
-  { from: "sector-coordenacao", to: "praca-pensador", distanceMeters: 55 },
-
-  { from: "praca-pensador", to: "bloco-c", distanceMeters: 95 },
-  { from: "praca-pensador", to: "sector-biblioteca", distanceMeters: 60 },
-  { from: "praca-pensador", to: "bloco-d", distanceMeters: 95 },
-
-  { from: "bloco-c", to: "bloco-d", distanceMeters: 135 },
-  { from: "sector-biblioteca", to: "bloco-d", distanceMeters: 70 },
+  // Passarelas Cobertas entre Blocos A, B, Coordenação, C e D
+  { from: "bloco-a", to: "corredor-ab", distanceMeters: 55 },
+  { from: "corredor-ab", to: "bloco-b", distanceMeters: 55 },
+  { from: "bloco-b", to: "sector-coordenacao", distanceMeters: 50 },
+  { from: "sector-coordenacao", to: "bloco-c", distanceMeters: 55 },
+  { from: "sector-coordenacao", to: "praca-pensador", distanceMeters: 60 },
+  { from: "bloco-c", to: "bloco-d", distanceMeters: 55 },
+  { from: "praca-pensador", to: "bloco-d", distanceMeters: 55 },
+  { from: "bloco-d", to: "sector-biblioteca", distanceMeters: 55 },
 ];
 
 export interface RouteResult {

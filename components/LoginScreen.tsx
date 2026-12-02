@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import {
   Navigation,
-  ArrowRight,
+  ArrowUpRight,
   UserCheck,
   AlertCircle,
   User,
@@ -20,9 +20,9 @@ interface LoginScreenProps {
 }
 
 const QUICK_USERS = [
-  { ra: "2026001", shortName: "Yuri" },
-  { ra: "2026002", shortName: "Mayra" },
-  { ra: "2026003", shortName: "Ilan" },
+  { ra: "2026001", label: "2026001 • Yuri" },
+  { ra: "2026002", label: "2026002 • Mayra" },
+  { ra: "2026003", label: "2026003 • Ilan" },
 ] as const;
 
 export default function LoginScreen({ onLogin }: LoginScreenProps) {
@@ -60,7 +60,7 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-4 py-6 sm:px-6">
+    <div className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-4 py-5 sm:px-6">
       {/* Fullscreen Background Image: Fachada CEUMA */}
       <div className="fixed inset-0 z-0">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -69,44 +69,66 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
           alt="Fachada da Universidade CEUMA"
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070D19]/80 via-[#0A2463]/75 to-[#070D19]/90 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#061844]/90 via-[#0A2E7A]/80 to-[#061844]/95 backdrop-blur-[2px]" />
+        {/* Subtle atmospheric radial glow */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 45% at 50% 25%, rgba(96, 165, 250, 0.22), transparent 70%)",
+          }}
+        />
       </div>
 
-      {/* Top Bar */}
-      <header className="relative z-10 w-full max-w-md mx-auto flex items-center justify-center gap-2.5">
-        <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-white uppercase text-center">
-          <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shrink-0" />
-          Universidade CEUMA • Campus Renascença
-        </span>
-        <ThemeToggle />
+      {/* Centered Floating Pill Navbar */}
+      <header className="relative z-10 flex justify-center pt-1">
+        <div className="inline-flex items-center gap-2.5 sm:gap-4 rounded-full backdrop-blur-md bg-white/15 dark:bg-slate-900/75 border border-white/20 dark:border-slate-700/80 pl-3.5 pr-1.5 py-1.5 shadow-lg shadow-slate-950/20">
+          <div className="flex items-center gap-2">
+            <span className="h-7 w-7 rounded-full bg-[#1D4ED8] text-white flex items-center justify-center">
+              <Navigation className="h-3.5 w-3.5 stroke-[2.3]" />
+            </span>
+            <span className="text-sm font-bold tracking-tight text-white">
+              BoraAli
+            </span>
+          </div>
+
+          <span className="hidden xs:inline-block h-3.5 w-px bg-white/25" />
+
+          <span className="hidden sm:inline-block text-[11px] font-medium text-blue-100/90">
+            CEUMA • Campus Renascença
+          </span>
+
+          <ThemeToggle />
+        </div>
       </header>
 
-      {/* Center Content */}
-      <main className="relative z-10 w-full max-w-md mx-auto my-auto py-8">
-        {/* Brand Logo & Subtitle */}
-        <div className="text-center mb-6">
-          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1D4ED8] text-white shadow-lg shadow-blue-900/40 border border-blue-400/30 mb-3">
-            <Navigation className="h-7 w-7 stroke-[2.2]" />
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            BoraAli
+      {/* Center Atmospheric Hero + Integrated Pill RA Bar */}
+      <main className="relative z-10 w-full max-w-xl mx-auto my-auto py-8 text-center">
+        <div className="space-y-4 mb-8">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 px-3.5 py-1 text-xs font-medium text-blue-100">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#FACC15] animate-pulse" />
+            Guia Inteligente do Campus
+          </span>
+
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.12]">
+            Chegue onde precisa no{" "}
+            <span className="text-[#93C5FD]">CEUMA</span>.{" "}
+            <span className="block sm:inline text-white/95">
+              Sem complicação.
+            </span>
           </h1>
-          <p className="mt-1 text-sm text-blue-100/90 font-medium">
-            Seu ponto de partida no CEUMA
+
+          <p className="text-sm sm:text-base text-blue-100/80 max-w-md mx-auto">
+            Digite seu Registro Acadêmico para acessar setores, horários e rotas
+            em tempo real.
           </p>
         </div>
 
-        {/* Soft Glassmorphism Login Card */}
-        <div className="rounded-3xl bg-white/92 dark:bg-[#0F172A]/88 backdrop-blur-xl border border-white/50 dark:border-slate-700/60 shadow-2xl shadow-slate-950/40 p-6 sm:p-7 space-y-5">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label
-                htmlFor="ra-input"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2"
-              >
-                Registro Acadêmico (RA)
-              </label>
-              <div className="relative">
+        {/* Integrated Floating Pill RA Bar */}
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="rounded-3xl sm:rounded-full bg-white/15 dark:bg-slate-900/70 backdrop-blur-xl border border-white/25 dark:border-slate-700/70 p-2 shadow-2xl shadow-slate-950/35">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div className="relative flex-1">
                 <input
                   id="ra-input"
                   type="text"
@@ -117,78 +139,72 @@ export default function LoginScreen({ onLogin }: LoginScreenProps) {
                     if (error) setError(null);
                   }}
                   placeholder="Digite seu RA (ex: 2026001)"
-                  className={`w-full rounded-xl border px-4 py-3.5 text-base font-medium text-[#0A2463] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 bg-white/90 dark:bg-slate-900/80 focus:outline-none transition-all duration-200 ${
-                    error
-                      ? "border-rose-400 dark:border-rose-500/70 ring-2 ring-rose-500/20"
-                      : "border-slate-200 dark:border-slate-700 focus:border-[#1D4ED8] dark:focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
-                  }`}
+                  aria-label="Registro Acadêmico (RA)"
+                  className="w-full rounded-2xl sm:rounded-full bg-white dark:bg-slate-950/90 text-[#0A2463] dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 px-5 py-3.5 text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#FACC15] transition-all"
                 />
                 {ra && !error && STUDENTS_DB[ra.trim()] && (
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-                    <UserCheck className="h-3.5 w-3.5" />
+                  <span className="absolute right-3.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-full bg-emerald-50 dark:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                    <UserCheck className="h-3 w-3" />
                     Válido
                   </span>
                 )}
               </div>
 
-              {error && (
-                <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 p-3 text-xs text-rose-700 dark:text-rose-300">
-                  <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
-                  <span>{error}</span>
-                </div>
-              )}
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="inline-flex items-center justify-center gap-2.5 rounded-2xl sm:rounded-full bg-[#FACC15] hover:bg-[#fde047] active:scale-[0.98] text-[#050811] font-bold text-sm sm:text-base pl-6 pr-2.5 py-2.5 shadow-md transition-all duration-200 cursor-pointer disabled:opacity-70 shrink-0"
+              >
+                <span>Acessar</span>
+                <span className="h-8 w-8 rounded-full bg-[#0A2463] text-white flex items-center justify-center">
+                  <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
+                </span>
+              </button>
             </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] hover:bg-[#2563EB] active:scale-[0.98] text-white font-semibold py-3.5 px-5 shadow-md shadow-blue-600/25 transition-all duration-200 cursor-pointer disabled:opacity-70"
-            >
-              <span>Entrar</span>
-              <ArrowRight className="h-4 w-4 stroke-[2.5]" />
-            </button>
-          </form>
-
-          {/* Compact Quick Test Buttons */}
-          <div className="pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
-            <div className="grid grid-cols-3 gap-2">
-              {QUICK_USERS.map((u) => {
-                const selected = ra.trim() === u.ra;
-                return (
-                  <button
-                    key={u.ra}
-                    type="button"
-                    onClick={() => handleQuickRa(u.ra)}
-                    className={`rounded-xl border px-2 py-2 text-center transition-all duration-200 active:scale-[0.97] cursor-pointer ${
-                      selected
-                        ? "border-[#1D4ED8] bg-blue-50 dark:bg-blue-500/20 text-[#0A2463] dark:text-blue-300"
-                        : "border-slate-200 dark:border-slate-700/80 bg-slate-50/80 dark:bg-slate-900/60 hover:border-blue-300 dark:hover:border-blue-500/50 text-slate-700 dark:text-slate-300"
-                    }`}
-                  >
-                    <span className="block text-[11px] font-bold leading-tight">
-                      {u.ra}
-                    </span>
-                    <span className="block text-[10px] text-slate-500 dark:text-slate-400">
-                      {u.shortName}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onLogin(VISITOR_STUDENT)}
-              className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-transparent hover:bg-slate-100/70 dark:hover:bg-slate-800/60 active:scale-[0.98] text-slate-700 dark:text-slate-300 text-xs font-semibold py-2.5 px-4 transition-all duration-200 cursor-pointer"
-            >
-              <User className="h-3.5 w-3.5 text-[#1D4ED8] dark:text-blue-400" />
-              <span>Visitante</span>
-            </button>
           </div>
+
+          {error && (
+            <div className="inline-flex items-center gap-2 rounded-2xl bg-rose-950/85 border border-rose-400/40 px-4 py-2.5 text-xs text-rose-100 backdrop-blur-md">
+              <AlertCircle className="h-4 w-4 text-rose-300 shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
+        </form>
+
+        {/* Discrete Quick-Access Pills */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          {QUICK_USERS.map((u) => {
+            const selected = ra.trim() === u.ra;
+            return (
+              <button
+                key={u.ra}
+                type="button"
+                onClick={() => handleQuickRa(u.ra)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium border backdrop-blur-md transition-all duration-200 active:scale-95 cursor-pointer ${
+                  selected
+                    ? "bg-[#FACC15] text-[#050811] border-[#FACC15] font-bold"
+                    : "bg-white/12 hover:bg-white/20 text-white border-white/20"
+                }`}
+              >
+                {u.label}
+              </button>
+            );
+          })}
+
+          <button
+            type="button"
+            onClick={() => onLogin(VISITOR_STUDENT)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white/12 hover:bg-white/20 active:scale-95 text-white border border-white/20 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+          >
+            <User className="h-3 w-3 text-[#FACC15]" />
+            Visitante
+          </button>
         </div>
       </main>
 
-      <div className="relative z-10 h-4" />
+      <footer className="relative z-10 text-center text-[11px] text-blue-100/60">
+        BoraAli • Universidade CEUMA — Campus Renascença
+      </footer>
     </div>
   );
 }

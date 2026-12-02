@@ -14,12 +14,12 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
       title={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-amber-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-[#0F2C59] dark:hover:text-amber-300 transition-all duration-200 cursor-pointer shrink-0"
+      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 dark:border-white/15 bg-white/15 dark:bg-slate-800/80 text-white dark:text-[#FACC15] hover:bg-white/25 dark:hover:bg-slate-700 active:scale-95 transition-all duration-200 cursor-pointer shrink-0"
     >
       {isDark ? (
-        <Sun className="h-4 w-4 stroke-[2]" />
+        <Sun className="h-3.5 w-3.5 stroke-[2.2]" />
       ) : (
-        <Moon className="h-4 w-4 stroke-[2]" />
+        <Moon className="h-3.5 w-3.5 stroke-[2.2]" />
       )}
     </button>
   );
